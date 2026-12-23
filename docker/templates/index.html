@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Latchkey Forensics -- Case File 3: Event Horizon</title>
+<style>
+  body { font-family: Consolas, "Courier New", monospace; background:#0b1620; color:#d6e2ea; max-width:780px; margin:40px auto; padding:0 20px; }
+  h1 { color:#7fd0ff; }
+  .tag { color:#8aa0ad; }
+  ul { line-height:1.9; }
+  a { color:#7fd0ff; }
+  code { background:#13232f; padding:2px 6px; border-radius:3px; }
+  .box { border:1px solid #1d3445; border-radius:6px; padding:16px 20px; margin:18px 0; background:#0f1e29; }
+</style>
+</head>
+<body>
+<h1>Latchkey Forensics -- Case File 3: Event Horizon</h1>
+<p class="tag">Afterimage / Intermediate tier</p>
+
+<div class="box">
+<p>A domain controller's Security event log was exported during an
+incident response engagement. Nothing on it is alive -- there is no
+service to attack. Everything you need is inside the log itself.</p>
+<p><strong>There is nothing to attack here.</strong> Download
+<code>security.evtx</code>, a real, valid Windows Event Log file, and
+analyse it directly with any EVTX-capable tool (<code>python-evtx</code>,
+EvtxECmd, Get-WinEvent on a Windows box, etc.) to reconstruct a
+brute-force attack, a successful compromise, lateral movement to a
+second host, a persistence mechanism, and an attempted cover-up.</p>
+</div>
+
+<ul>
+  <li><a href="/artifacts/security.evtx">security.evtx</a> -- Windows Security event log export (real EVTX)</li>
+</ul>
+
+<p class="tag">Flag format: <code>HLC{xxxxxxxxxx}</code> -- submit exactly as found.</p>
+</body>
+</html>

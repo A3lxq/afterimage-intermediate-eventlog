@@ -1,0 +1,11 @@
+*.ova
+organizer/release-secret.txt
+vm/images/
+vm/disks/
+vm/seed/
+vm/dist/
+vm/keys/
+vm/logs/
+__pycache__/
+*.pyc
+docker/static/artifacts/
