@@ -12,9 +12,12 @@ import sys
 BOX_ID = "afterimage-intermediate-eventlog"
 
 
+FLAG_PREFIX = os.environ.get("FLAG_PREFIX", "HLC")
+
+
 def flag_for(secret: str, n) -> str:
     digest = hmac.new(secret.encode(), f"{BOX_ID}:{n}".encode(), hashlib.sha256).hexdigest()
-    return f"HLC{{{digest[:10]}}}"
+    return f"{FLAG_PREFIX}{{{digest[:10]}}}"
 
 
 if __name__ == "__main__":

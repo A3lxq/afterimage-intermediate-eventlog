@@ -13,6 +13,7 @@ PORT=2272
 HOST="ctfbuilder@127.0.0.1"
 SSH_OPTS=(-i "$KEY" -p "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10)
 RELEASE_SECRET=$(cat ../organizer/release-secret.txt)
+FLAG_PREFIX="${FLAG_PREFIX:-HLC}"
 
 SSH() { ssh "${SSH_OPTS[@]}" "$HOST" "$@"; }
 
@@ -27,19 +28,20 @@ SSH "pip3 install --quiet --break-system-packages python-evtx" || SSH "pip3 inst
 echo "== Running the real EVTX extraction, on the guest, against the downloaded copy =="
 scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null \
   /tmp/ai-eventlog-verify.evtx "$HOST:/tmp/"
-RESULT_JSON=$(SSH "python3 /tmp/verify_artifacts.py /tmp/ai-eventlog-verify.evtx")
+RESULT_JSON=$(SSH "FLAG_PREFIX=$FLAG_PREFIX python3 /tmp/verify_artifacts.py /tmp/ai-eventlog-verify.evtx")
 echo "Extracted: $RESULT_JSON"
 
 echo "== Checking every extracted flag against the HMAC-derived expected value =="
-python3 - "$RELEASE_SECRET" "$RESULT_JSON" <<'PYEOF'
+python3 - "$RELEASE_SECRET" "$RESULT_JSON" "$FLAG_PREFIX" <<'PYEOF'
 import hmac, hashlib, json, sys
 
 secret = sys.argv[1]
 results = json.loads(sys.argv[2])
+flag_prefix = sys.argv[3]
 
 def flag_for(n):
     d = hmac.new(secret.encode(), f"afterimage-intermediate-eventlog:{n}".encode(), hashlib.sha256).hexdigest()
-    return f"HLC{{{d[:10]}}}"
+    return f"{flag_prefix}{{{d[:10]}}}"
 
 ok = True
 for n in range(1, 11):

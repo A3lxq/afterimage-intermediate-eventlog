@@ -20,13 +20,14 @@ generate_artifacts.py's own docstring for which event carries which
 flag number).
 """
 import json
+import os
 import re
 import sys
 
 import Evtx.Evtx as evtx
 import Evtx.Views as e_views
 
-FLAG_RE = re.compile(r"(HLC\{[0-9a-f]{10}\})")
+FLAG_RE = re.compile(r"(" + re.escape(os.environ.get("FLAG_PREFIX", "HLC")) + r"\{[0-9a-f]{10}\})")
 
 
 def main():
